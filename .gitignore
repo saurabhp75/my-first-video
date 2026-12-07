@@ -1,0 +1,21 @@
+# Video files, wherever they are
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.m4v
+*.mpg
+*.mpeg
+*.wmv
+*.flv
+*.ogv
+*.gif
+*.m3u8
+*.ts
+
+# Generated caches and render artifacts
+.media/
+.hyperframes/
+.thumbnails/
+.waveform-cache/

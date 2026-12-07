@@ -1,0 +1,587 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #eff4e6;
+      color: #17211a;
+      font-family: "Inter", sans-serif;
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* ---------- header ---------- */
+    #ft-header {
+      position: absolute;
+      top: 312px;
+      left: 120px;
+      width: 660px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #ft-word {
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 44px;
+      letter-spacing: -0.055em;
+      line-height: 1;
+    }
+    #ft-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #1d5b41;
+      color: #eff4e6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    /* ---------- captions ---------- */
+    .cap {
+      position: absolute;
+      left: 120px;
+      top: 386px;
+      width: 660px;
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 62px;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+    }
+    .cap .w {
+      display: inline-block;
+    }
+
+    /* ---------- cards ---------- */
+    .card {
+      position: absolute;
+      left: 120px;
+      width: 660px;
+      background: #ffffff;
+      border-radius: 36px;
+      padding: 30px 32px 28px;
+      box-shadow: 0 14px 0 rgba(23, 33, 26, 0.08);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .label {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.45;
+    }
+    .ways {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1d5b41;
+      background: rgba(29, 91, 65, 0.1);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .big {
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 88px;
+      letter-spacing: -0.045em;
+      line-height: 1;
+      margin-top: 8px;
+    }
+    .splitbar {
+      display: flex;
+      gap: 4px;
+      height: 18px;
+      margin-top: 16px;
+    }
+    .seg {
+      flex: 1;
+      border-radius: 6px;
+      background: #1d5b41;
+      transform-origin: 0% 50%;
+    }
+    .seg.s2 {
+      background: #4c8a6c;
+    }
+    .seg.s3 {
+      background: #93bfa4;
+    }
+    .under-bar {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 22px;
+      font-weight: 600;
+      opacity: 0.5;
+    }
+    .people {
+      margin-top: 12px;
+    }
+    .person {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-top: 1px solid rgba(23, 33, 26, 0.08);
+    }
+    .pic {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #dbe8d9;
+      color: #1d5b41;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      font-weight: 800;
+      flex: none;
+    }
+    .pic.you {
+      background: #1d5b41;
+      color: #eff4e6;
+    }
+    .pname {
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pamt {
+      margin-left: auto;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      opacity: 0.75;
+    }
+    .chip-wrap {
+      position: relative;
+      width: 116px;
+      height: 38px;
+      flex: none;
+    }
+    .chip {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border-radius: 999px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .chip.pending {
+      background: rgba(23, 33, 26, 0.07);
+      color: rgba(23, 33, 26, 0.5);
+    }
+    .chip.paid {
+      background: rgba(29, 91, 65, 0.12);
+      color: #1d5b41;
+    }
+    .chip.paid.second {
+      opacity: 0;
+      background: #1d5b41;
+      color: #eff4e6;
+    }
+    .foot {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(23, 33, 26, 0.08);
+      font-size: 24px;
+      font-weight: 600;
+      color: #1d5b41;
+    }
+    .tick {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #1d5b41;
+      color: #eff4e6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      flex: none;
+    }
+
+    /* ---------- bills card ---------- */
+    #ft-card-b {
+      top: 620px;
+    }
+    .bill {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+      border-top: 1px solid rgba(23, 33, 26, 0.08);
+    }
+    .bill:first-of-type {
+      border-top: 0;
+      margin-top: 10px;
+    }
+    .tile {
+      width: 54px;
+      height: 54px;
+      border-radius: 17px;
+      background: #eff4e6;
+      color: #1d5b41;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+    .bill-name {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+    .bill-name em {
+      font-style: normal;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.4;
+      opacity: 0.45;
+    }
+    .bill-amt {
+      margin-left: auto;
+      font-size: 26px;
+      font-weight: 700;
+      opacity: 0.75;
+    }
+    #ft-setaside {
+      margin-top: 16px;
+      height: 82px;
+      border-radius: 24px;
+      background: #1d5b41;
+      color: #eff4e6;
+      display: flex;
+      align-items: center;
+      padding: 0 26px;
+      gap: 12px;
+      font-size: 24px;
+      font-weight: 600;
+    }
+    #ft-setaside strong {
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 34px;
+      letter-spacing: -0.02em;
+    }
+    #ft-set-check {
+      margin-left: auto;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #d9f45c;
+      color: #17211a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    /* ---------- safe to spend ---------- */
+    #ft-disc {
+      position: absolute;
+      left: 186px;
+      top: 616px;
+      width: 528px;
+      height: 528px;
+      border-radius: 50%;
+      background: #1d5b41;
+      color: #eff4e6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 16px 0 rgba(23, 33, 26, 0.1);
+    }
+    #ft-ring {
+      position: absolute;
+      left: 150px;
+      top: 580px;
+      width: 600px;
+      height: 600px;
+      overflow: visible;
+    }
+    #ft-safe-label {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: #d9f45c;
+      margin-bottom: 10px;
+    }
+    #ft-safe-num {
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 150px;
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+    #ft-safe-sub {
+      font-size: 30px;
+      font-weight: 600;
+      opacity: 0.75;
+      margin-top: 12px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="features" data-width="1080" data-height="1920">
+    <div id="ft-header">
+      <div id="ft-word">spare</div>
+      <div id="ft-avatar">A</div>
+    </div>
+
+    <!-- ============ A · rent split ============ -->
+    <div id="ft-a" class="clip" data-start="0" data-duration="4">
+      <div id="ft-cap-a" class="cap">Split rent with<br />roommates</div>
+      <div id="ft-card-a" class="card" style="top: 600px">
+        <div class="card-top">
+          <div class="label">Rent · December</div>
+          <div class="ways">3 ways</div>
+        </div>
+        <div class="big">$<span id="ft-rent-amt">0</span></div>
+        <div class="splitbar">
+          <div class="seg s1"></div>
+          <div class="seg s2"></div>
+          <div class="seg s3"></div>
+        </div>
+        <div class="under-bar"><span>$800 each</span><span>3 roommates</span></div>
+        <div class="people">
+          <div class="person" id="ft-p1">
+            <div class="pic you">Y</div>
+            <div class="pname">You</div>
+            <div class="pamt">$800</div>
+            <div class="chip-wrap"><div class="chip paid">Paid</div></div>
+          </div>
+          <div class="person" id="ft-p2">
+            <div class="pic">M</div>
+            <div class="pname">Maya</div>
+            <div class="pamt">$800</div>
+            <div class="chip-wrap"><div class="chip paid">Paid</div></div>
+          </div>
+          <div class="person" id="ft-p3">
+            <div class="pic">T</div>
+            <div class="pname">Theo</div>
+            <div class="pamt">$800</div>
+            <div class="chip-wrap">
+              <div class="chip pending">Pending</div>
+              <div class="chip paid second">Paid</div>
+            </div>
+          </div>
+        </div>
+        <div id="ft-a-foot" class="foot"><div class="tick">✓</div><span>Everyone's in. Rent's covered.</span></div>
+      </div>
+    </div>
+
+    <!-- ============ B · bills set aside ============ -->
+    <div id="ft-b" class="clip" data-start="4" data-duration="4">
+      <div id="ft-cap-b" class="cap">Bills, set aside<br />for you</div>
+      <div id="ft-card-b" class="card">
+        <div class="card-top">
+          <div class="label">Coming up</div>
+          <div class="ways">3 bills</div>
+        </div>
+        <div class="bill" id="ft-bill1">
+          <div class="tile">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M2 8a15 15 0 0 1 20 0" /><path d="M5 12a10 10 0 0 1 14 0" /><path d="M8.5 15.5a5 5 0 0 1 7 0" />
+              <circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <div class="bill-name">Internet<em>Dec 8</em></div>
+          <div class="bill-amt">$45.00</div>
+        </div>
+        <div class="bill" id="ft-bill2">
+          <div class="tile">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="7" cy="18" r="3" /><circle cx="17" cy="15" r="3" /><path d="M10 18V6l10-2v11" />
+            </svg>
+          </div>
+          <div class="bill-name">Spotify<em>Dec 9</em></div>
+          <div class="bill-amt">$5.99</div>
+        </div>
+        <div class="bill" id="ft-bill3">
+          <div class="tile">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <rect x="7" y="2.5" width="10" height="19" rx="3" /><path d="M11 18.5h2" />
+            </svg>
+          </div>
+          <div class="bill-name">Phone<em>Dec 12</em></div>
+          <div class="bill-amt">$35.00</div>
+        </div>
+        <div id="ft-setaside"><span>Set aside</span><strong>$<span id="ft-set-total">0.00</span></strong><span id="ft-set-check">✓</span></div>
+      </div>
+    </div>
+
+    <!-- ============ C · safe to spend ============ -->
+    <div id="ft-c" class="clip" data-start="8" data-duration="4">
+      <div id="ft-cap-c" class="cap"><span class="w">Know</span> <span class="w">what</span> <span class="w">you</span> <span class="w">can</span><br /><span class="w">actually</span> <span class="w">spend</span></div>
+      <svg id="ft-ring" viewBox="0 0 600 600">
+        <circle cx="300" cy="300" r="272" fill="none" stroke="rgba(29,91,65,0.16)" stroke-width="14" />
+        <circle
+          id="ft-ring-arc"
+          cx="300"
+          cy="300"
+          r="272"
+          fill="none"
+          stroke="#d9f45c"
+          stroke-width="14"
+          stroke-linecap="round"
+          stroke-dasharray="1709 1709"
+          stroke-dashoffset="1709"
+        />
+      </svg>
+      <div id="ft-disc">
+        <div id="ft-safe-label">Safe to spend</div>
+        <div id="ft-safe-num">$<span id="ft-safe-val">0</span></div>
+        <div id="ft-safe-sub">till Friday</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    /* header */
+    tl.fromTo("#ft-header", { y: -18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 0);
+
+    /* ---------- A ---------- */
+    tl.fromTo(
+      "#ft-cap-a",
+      { clipPath: "inset(0 100% 0 0)" },
+      { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "expo.out" },
+      0.3,
+    );
+    tl.fromTo(
+      "#ft-card-a",
+      { y: 90, scale: 0.96, opacity: 0 },
+      { y: 0, scale: 1, opacity: 1, duration: 0.55, ease: "expo.out" },
+      0.1,
+    );
+    const rent = { v: 0 };
+    tl.to(
+      rent,
+      {
+        v: 2400,
+        duration: 0.5,
+        ease: "power2.out",
+        onUpdate() {
+          document.getElementById("ft-rent-amt").textContent = Math.round(rent.v).toLocaleString("en-US");
+        },
+      },
+      0.35,
+    );
+    tl.fromTo(".seg", { scaleX: 0 }, { scaleX: 1, duration: 0.35, stagger: 0.07, ease: "expo.out" }, 0.7);
+    tl.fromTo(".under-bar", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 1.05);
+    tl.fromTo("#ft-p1, #ft-p2, #ft-p3", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.09, ease: "expo.out" }, 1.0);
+    tl.fromTo(
+      "#ft-p3 .chip.pending",
+      { opacity: 1, scale: 1 },
+      { opacity: 0, scale: 0.7, duration: 0.16, ease: "power2.in" },
+      2.05,
+    );
+    tl.fromTo(
+      "#ft-p3 .chip.paid.second",
+      { opacity: 0, scale: 0.6 },
+      { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.2)" },
+      2.13,
+    );
+    tl.fromTo("#ft-a-foot .tick", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 2.35);
+    tl.fromTo("#ft-a-foot span", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, 2.4);
+
+    /* A out */
+    tl.to("#ft-card-a", { y: -70, opacity: 0, scale: 0.97, duration: 0.3, ease: "power2.in" }, 3.55);
+    tl.to("#ft-cap-a", { y: -30, opacity: 0, duration: 0.26, ease: "power2.in" }, 3.6);
+
+    /* ---------- B ---------- */
+    tl.fromTo(
+      "#ft-cap-b",
+      { y: 26, opacity: 0, filter: "blur(8px)" },
+      { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power4.out" },
+      4.15,
+    );
+    tl.fromTo("#ft-card-b", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, 4.1);
+    tl.fromTo("#ft-bill1, #ft-bill2, #ft-bill3", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.09, ease: "expo.out" }, 4.3);
+    tl.fromTo("#ft-setaside", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "expo.out" }, 4.65);
+
+    /* bills tuck into the set-aside bar */
+    tl.to("#ft-bill1, #ft-bill2, #ft-bill3", { y: 190, opacity: 0, duration: 0.3, stagger: 0.05, ease: "power2.in" }, 5.6);
+    const setAside = { v: 0 };
+    tl.to(
+      setAside,
+      {
+        v: 85.99,
+        duration: 0.4,
+        ease: "power2.out",
+        onUpdate() {
+          document.getElementById("ft-set-total").textContent = setAside.v.toFixed(2);
+        },
+      },
+      5.7,
+    );
+    tl.fromTo("#ft-set-check", { scale: 0 }, { scale: 1, duration: 0.32, ease: "back.out(2.2)" }, 6.1);
+
+    /* B out */
+    tl.to("#ft-card-b", { y: -80, opacity: 0, duration: 0.3, ease: "power2.in" }, 7.6);
+    tl.to("#ft-cap-b", { y: -30, opacity: 0, duration: 0.26, ease: "power2.in" }, 7.65);
+
+    /* ---------- C ---------- */
+    tl.fromTo(
+      "#ft-disc",
+      { scale: 0.7, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.6, ease: "elastic.out(1, 0.6)" },
+      8.1,
+    );
+    tl.fromTo("#ft-ring", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 8.15);
+    tl.fromTo("#ft-ring-arc", { strokeDashoffset: 1709 }, { strokeDashoffset: 512, duration: 0.8, ease: "power2.inOut" }, 8.3);
+    const safe = { v: 0 };
+    tl.to(
+      safe,
+      {
+        v: 112,
+        duration: 0.7,
+        ease: "power2.out",
+        onUpdate() {
+          document.getElementById("ft-safe-val").textContent = Math.round(safe.v);
+        },
+      },
+      8.3,
+    );
+    tl.fromTo("#ft-safe-label", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 8.45);
+    tl.fromTo("#ft-safe-sub", { opacity: 0, y: 12 }, { opacity: 0.75, y: 0, duration: 0.25, ease: "power3.out" }, 9.0);
+    tl.fromTo(
+      "#ft-cap-c .w",
+      { opacity: 0, y: 26 },
+      { opacity: 1, y: 0, duration: 0.35, stagger: 0.045, ease: "expo.out" },
+      8.35,
+    );
+
+    /* C out: the lime ring completes, then floods the frame */
+    tl.to("#ft-cap-c", { opacity: 0, y: -24, duration: 0.25, ease: "power2.in" }, 10.85);
+    tl.to("#ft-disc, #ft-safe-label, #ft-safe-num, #ft-safe-sub", { opacity: 0, duration: 0.3, ease: "power2.in" }, 11.15);
+    tl.to("#ft-ring-arc", { strokeDashoffset: 0, duration: 0.25, ease: "power2.inOut" }, 11.2);
+    tl.to("#ft-ring-arc", { strokeWidth: 2400, duration: 0.55, ease: "power3.in" }, 11.45);
+
+    window.__timelines["features"] = tl;
+  </script>
+</template>

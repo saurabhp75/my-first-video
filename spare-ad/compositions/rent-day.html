@@ -1,0 +1,361 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #ff5a36;
+      color: #17211a;
+      font-family: "Inter", sans-serif;
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+    }
+    .col {
+      position: absolute;
+      left: 120px;
+      width: 660px;
+      text-align: center;
+    }
+
+    /* ---------- headline ---------- */
+    #rd-headline {
+      top: 330px;
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 128px;
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      color: #fffdf7;
+      white-space: nowrap;
+    }
+    #rd-headline .day {
+      color: #17211a;
+    }
+    #rd-date {
+      top: 462px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #fffdf7;
+    }
+
+    /* ---------- receipt ---------- */
+    #rd-paper {
+      position: absolute;
+      left: 120px;
+      top: 530px;
+      width: 660px;
+      padding: 34px 36px 30px;
+      background: #fffdf7;
+      border-radius: 4px 4px 0 0;
+      box-shadow: 0 16px 0 rgba(23, 33, 26, 0.16);
+    }
+    #rd-paper::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 14px;
+      background:
+        linear-gradient(-45deg, transparent 9px, #fffdf7 0) 0 0 / 20px 14px repeat-x,
+        linear-gradient(45deg, transparent 9px, #fffdf7 0) 10px 0 / 20px 14px repeat-x;
+    }
+    .rcpt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      min-height: 32px;
+    }
+    .rcpt-brand {
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: 0.14em;
+    }
+    .rcpt-meta {
+      margin-top: 6px;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      opacity: 0.55;
+    }
+    .rcpt-hr {
+      height: 2px;
+      margin: 20px 0;
+      background: repeating-linear-gradient(90deg, #17211a 0 7px, transparent 7px 14px);
+      opacity: 0.22;
+    }
+    .rcpt-item {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin: 8px 0;
+      opacity: 0.82;
+    }
+    .rcpt-item .dots {
+      flex: 1;
+      border-bottom: 2px dotted rgba(23, 33, 26, 0.28);
+    }
+    .rcpt-label {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      opacity: 0.5;
+    }
+    .rcpt-total {
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      font-size: 86px;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-top: 2px;
+    }
+    .rcpt-balance {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-top: 2px;
+    }
+    .rcpt-balance span {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      opacity: 0.55;
+    }
+    .rcpt-balance strong {
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 40px;
+      letter-spacing: -0.02em;
+      color: #d93a16;
+    }
+    #rd-stamp {
+      position: absolute;
+      right: 40px;
+      top: 40px;
+      padding: 8px 16px 10px;
+      border: 4px solid #d93a16;
+      color: #d93a16;
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      line-height: 1.3;
+      letter-spacing: 0.08em;
+      border-radius: 6px;
+      opacity: 0;
+    }
+    .rcpt-barcode {
+      height: 42px;
+      margin-top: 22px;
+      opacity: 0.82;
+      background: repeating-linear-gradient(
+        90deg,
+        #17211a 0 3px,
+        transparent 3px 8px,
+        #17211a 8px 10px,
+        transparent 10px 17px,
+        #17211a 17px 21px,
+        transparent 21px 26px
+      );
+    }
+
+    /* ---------- flood + brand ---------- */
+    #rd-flood-circle {
+      position: absolute;
+      left: 330px;
+      top: 760px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: #d9f45c;
+      will-change: transform;
+    }
+    #rd-coin {
+      position: absolute;
+      left: 355px;
+      top: 700px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: #1d5b41;
+      color: #d9f45c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 128px;
+      line-height: 1;
+      box-shadow: 0 10px 0 rgba(23, 33, 26, 0.14);
+    }
+    #rd-coin::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      border: 3px solid rgba(217, 244, 92, 0.4);
+    }
+    #rd-coin span {
+      transform: translateY(-8px);
+    }
+    #rd-word {
+      position: absolute;
+      top: 920px;
+      left: 120px;
+      width: 660px;
+      text-align: center;
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 176px;
+      letter-spacing: -0.055em;
+      line-height: 1;
+    }
+    #rd-tagline {
+      position: absolute;
+      top: 1120px;
+      left: 120px;
+      width: 660px;
+      text-align: center;
+      font-size: 42px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="rent-day" data-width="1080" data-height="1920">
+    <div id="rd-head" class="clip" data-start="0" data-duration="2.7">
+      <div id="rd-date" class="col">December 1 · 9:02 am</div>
+      <div id="rd-headline" class="col">RENT <span class="day">DAY</span></div>
+    </div>
+
+    <div id="rd-receipt" class="clip" data-start="0" data-duration="2.7">
+      <div id="rd-paper">
+        <div class="rcpt-row">
+          <div class="rcpt-brand">RENT</div>
+        </div>
+        <div class="rcpt-meta">DEC 01 · APT 4B · #0042</div>
+        <div class="rcpt-hr"></div>
+        <div class="rcpt-item"><span>RENT · APT 4B</span><span class="dots"></span><span>800.00</span></div>
+        <div class="rcpt-item"><span>UTILITIES</span><span class="dots"></span><span>35.00</span></div>
+        <div class="rcpt-item"><span>WIFI</span><span class="dots"></span><span>15.00</span></div>
+        <div class="rcpt-hr"></div>
+        <div class="rcpt-label">TOTAL DUE</div>
+        <div class="rcpt-total">$<span id="rd-total">0.00</span></div>
+        <div id="rd-stamp">DUE TODAY</div>
+        <div class="rcpt-hr"></div>
+        <div id="rd-balrow" class="rcpt-balance">
+          <span>BALANCE AFTER RENT</span>
+          <strong id="rd-balance">$862.40</strong>
+        </div>
+        <div class="rcpt-barcode" data-layout-ignore></div>
+      </div>
+    </div>
+
+    <div id="rd-flood" class="clip" data-start="2.55" data-duration="2.45">
+      <div id="rd-flood-circle" data-layout-ignore></div>
+    </div>
+
+    <div id="rd-brand" class="clip" data-start="3.0" data-duration="2.0">
+      <div id="rd-coin"><span>s</span></div>
+      <div id="rd-word">spare</div>
+      <div id="rd-tagline">rent day, handled.</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    /* receipt rises, solid from the first frame */
+    tl.fromTo("#rd-paper", { y: 940, rotate: -7 }, { y: 0, rotate: -2.4, duration: 0.62, ease: "expo.out" }, 0.05);
+
+    /* $850 counts up */
+    const total = { v: 0 };
+    tl.to(
+      total,
+      {
+        v: 850,
+        duration: 0.5,
+        ease: "power2.out",
+        onUpdate() {
+          document.getElementById("rd-total").textContent = total.v.toFixed(2);
+        },
+      },
+      0.4,
+    );
+
+    /* stamp slams, paper shakes */
+    tl.fromTo(
+      "#rd-stamp",
+      { scale: 1.2, opacity: 0, rotate: -24 },
+      { scale: 1, opacity: 1, rotate: -8, duration: 0.16, ease: "power3.in" },
+      0.9,
+    );
+    tl.fromTo("#rd-paper", { x: 0 }, { x: 7, duration: 0.04, repeat: 4, yoyo: true, ease: "none" }, 1.05);
+
+    /* balance crashes */
+    const bal = { v: 862.4 };
+    tl.to(
+      bal,
+      {
+        v: 12.4,
+        duration: 0.5,
+        ease: "power3.in",
+        onUpdate() {
+          document.getElementById("rd-balance").textContent = "$" + bal.v.toFixed(2);
+        },
+      },
+      1.35,
+    );
+    tl.fromTo(
+      "#rd-balrow",
+      { backgroundColor: "rgba(217,58,22,0)" },
+      { backgroundColor: "rgba(217,58,22,0.14)", duration: 0.14, yoyo: true, repeat: 1, ease: "none" },
+      1.5,
+    );
+    tl.fromTo(
+      "#rd-balance",
+      { scale: 1 },
+      { scale: 1.16, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", transformOrigin: "100% 60%" },
+      1.75,
+    );
+
+    /* clear out */
+    tl.to("#rd-paper", { y: -60, opacity: 0, scale: 0.95, duration: 0.3, ease: "power2.in" }, 2.32);
+    tl.to("#rd-headline", { y: -26, opacity: 0, duration: 0.26, ease: "power2.in" }, 2.34);
+    tl.to("#rd-date", { opacity: 0, duration: 0.2, ease: "power2.in" }, 2.34);
+
+    /* lime floods from the balance line */
+    tl.fromTo("#rd-flood-circle", { scale: 0 }, { scale: 12, duration: 0.55, ease: "power3.in" }, 2.55);
+
+    /* brand */
+    tl.fromTo(
+      "#rd-coin",
+      { y: -240, scale: 0.7, opacity: 0 },
+      { y: 0, scale: 1, opacity: 1, duration: 0.65, ease: "elastic.out(1, 0.55)" },
+      3.05,
+    );
+    tl.fromTo(
+      "#rd-word",
+      { clipPath: "inset(0 100% 0 0)", x: -24 },
+      { clipPath: "inset(0 0% 0 0)", x: 0, duration: 0.5, ease: "expo.out" },
+      3.22,
+    );
+    tl.fromTo(
+      "#rd-tagline",
+      { opacity: 0, y: 18, filter: "blur(6px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" },
+      3.5,
+    );
+
+    window.__timelines["rent-day"] = tl;
+  </script>
+</template>

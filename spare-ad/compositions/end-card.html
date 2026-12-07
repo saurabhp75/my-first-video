@@ -1,0 +1,147 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #d9f45c;
+      color: #17211a;
+      font-family: "Inter", sans-serif;
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+    }
+    #ec-coin {
+      position: absolute;
+      left: 355px;
+      top: 600px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: #1d5b41;
+      color: #d9f45c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 128px;
+      line-height: 1;
+      box-shadow: 0 12px 0 rgba(23, 33, 26, 0.14);
+    }
+    #ec-coin::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      border: 3px solid rgba(217, 244, 92, 0.4);
+    }
+    #ec-coin span {
+      transform: translateY(-8px);
+    }
+    #ec-shadow {
+      position: absolute;
+      left: 375px;
+      top: 812px;
+      width: 150px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(23, 33, 26, 0.16);
+    }
+    #ec-word {
+      position: absolute;
+      top: 830px;
+      left: 120px;
+      width: 660px;
+      text-align: center;
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 184px;
+      letter-spacing: -0.055em;
+      line-height: 1;
+    }
+    #ec-cta-wrap {
+      position: absolute;
+      left: 450px;
+      top: 1046px;
+      transform: translateX(-50%);
+    }
+    #ec-cta {
+      width: max-content;
+      height: 104px;
+      padding: 0 46px;
+      border-radius: 999px;
+      background: #1d5b41;
+      color: #f7fbea;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 42px;
+      letter-spacing: -0.02em;
+      box-shadow: 0 10px 0 rgba(23, 33, 26, 0.16);
+      white-space: nowrap;
+    }
+    #ec-cta span,
+    #ec-cta svg {
+      flex: none;
+    }
+    #ec-note {
+      position: absolute;
+      top: 1188px;
+      left: 120px;
+      width: 660px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      opacity: 0.62;
+    }
+  </style>
+
+  <div id="root" data-composition-id="end-card" data-width="1080" data-height="1920">
+    <div id="ec-1" class="clip" data-start="0" data-duration="3">
+      <div id="ec-shadow"></div>
+      <div id="ec-coin"><span>s</span></div>
+      <div id="ec-word">spare</div>
+      <div id="ec-cta-wrap">
+        <div id="ec-cta">
+          <span>Download free</span>
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12" /><path d="M6.5 10.5 12 16l5.5-5.5" /><path d="M4 20h16" />
+          </svg>
+        </div>
+      </div>
+      <div id="ec-note">Free on iOS &amp; Android</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#ec-coin",
+      { y: -170, rotate: -140, scale: 0.7 },
+      { y: 0, rotate: 0, scale: 1, duration: 0.75, ease: "elastic.out(1, 0.55)" },
+      0.08,
+    );
+    tl.fromTo("#ec-shadow", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power2.out" }, 0.28);
+    tl.fromTo(
+      "#ec-word",
+      { clipPath: "inset(0 100% 0 0)", x: -30 },
+      { clipPath: "inset(0 0% 0 0)", x: 0, duration: 0.5, ease: "expo.out" },
+      0.5,
+    );
+    tl.fromTo(
+      "#ec-cta",
+      { scale: 0.72, y: 26, opacity: 0 },
+      { scale: 1, y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.9)" },
+      0.75,
+    );
+    tl.fromTo("#ec-note", { opacity: 0, y: 14 }, { opacity: 0.62, y: 0, duration: 0.2, ease: "power3.out" }, 0.8);
+
+    window.__timelines["end-card"] = tl;
+  </script>
+</template>

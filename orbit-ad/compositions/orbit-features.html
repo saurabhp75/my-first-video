@@ -1,0 +1,612 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #2d4bff;
+      color: #ffffff;
+      font-family: "Inter", sans-serif;
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+    }
+    .display {
+      font-family: "Archivo Black", "Outfit", sans-serif;
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+    .cap {
+      position: absolute;
+      left: 120px;
+      top: 382px;
+      width: 660px;
+      font-family: "Archivo Black", "Outfit", sans-serif;
+      font-weight: 400;
+      font-size: 58px;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+    .cap .w {
+      display: inline-block;
+    }
+    #of-cap-a {
+      font-size: 64px;
+    }
+
+    /* header */
+    #of-header {
+      position: absolute;
+      left: 120px;
+      top: 306px;
+      width: 660px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    #of-header .name {
+      font-family: "Archivo Black", "Outfit", sans-serif;
+      font-size: 40px;
+      letter-spacing: -0.04em;
+    }
+    #of-header svg {
+      display: block;
+    }
+
+    /* sheets */
+    .sheet {
+      position: absolute;
+      left: 120px;
+      top: 560px;
+      width: 660px;
+      background: #ffffff;
+      color: #121212;
+      border-radius: 34px;
+      padding: 30px;
+      box-shadow: 0 16px 0 rgba(9, 18, 71, 0.22);
+    }
+    .sheet-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 26px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.42;
+    }
+    .sheet-label span {
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      text-transform: none;
+      background: rgba(45, 75, 255, 0.1);
+      color: #2d4bff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 17px;
+    }
+
+    /* A - script */
+    .prompt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f1f2f6;
+      border-radius: 20px;
+      padding: 16px 16px 16px 22px;
+    }
+    .prompt-sentence {
+      flex: 1;
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .prompt-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #2d4bff;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      flex: none;
+    }
+    .script-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 0;
+      border-top: 1px solid rgba(18, 18, 18, 0.08);
+    }
+    .script-row .num {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #f1f2f6;
+      color: #2d4bff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 800;
+      flex: none;
+    }
+    .script-row b {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      width: 96px;
+      flex: none;
+      text-transform: capitalize;
+    }
+    .script-row em {
+      font-style: normal;
+      font-size: 21px;
+      font-weight: 500;
+      opacity: 0.5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* B - storyboard */
+    #of-sheet-b {
+      top: 560px;
+      padding: 24px;
+    }
+    .preview {
+      position: relative;
+      width: 612px;
+      height: 344px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #f4f2ec;
+      color: #121212;
+    }
+    .pv-inner {
+      position: absolute;
+      inset: 0;
+      padding: 34px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .pv-inv {
+      font-family: "Outfit", sans-serif;
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .pv-inst {
+      font-family: "Archivo Black", "Outfit", sans-serif;
+      font-size: 74px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin-top: 2px;
+    }
+    .pv-under {
+      height: 12px;
+      width: 210px;
+      border-radius: 6px;
+      background: #ff6a3d;
+      margin-top: 14px;
+    }
+    .play {
+      position: absolute;
+      right: 18px;
+      bottom: 40px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #121212;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      padding-left: 4px;
+    }
+    .pv-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 8px;
+      background: rgba(18, 18, 18, 0.12);
+    }
+    .pv-progress i {
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: #2d4bff;
+      transform-origin: 0% 50%;
+    }
+    .tl {
+      position: relative;
+      margin-top: 18px;
+    }
+    .tl-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 0;
+    }
+    .thumb {
+      width: 64px;
+      height: 38px;
+      border-radius: 8px;
+      background: #dfe3f5;
+      flex: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .thumb::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 4px;
+      background: #2d4bff;
+      opacity: 0.55;
+    }
+    .thumb.t2::after {
+      background: #ff6a3d;
+    }
+    .thumb.t3::after {
+      background: #121212;
+      opacity: 0.35;
+    }
+    .track {
+      flex: 1;
+      height: 38px;
+      border-radius: 8px;
+      background: #f1f2f6;
+      overflow: hidden;
+    }
+    .track i {
+      display: block;
+      height: 100%;
+      border-radius: 8px;
+      background: #2d4bff;
+      transform-origin: 0% 50%;
+    }
+    .track i.alt {
+      background: #ff6a3d;
+    }
+    .track i.ink {
+      background: #121212;
+      opacity: 0.4;
+    }
+    #of-playhead {
+      position: absolute;
+      left: 76px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #ff6a3d;
+      border-radius: 2px;
+    }
+    #of-playhead::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: -6px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #ff6a3d;
+    }
+
+    /* C - brand kit */
+    #of-sheet-c {
+      top: 596px;
+    }
+    .swatches {
+      display: flex;
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .sw {
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
+      position: relative;
+    }
+    .sw.blue {
+      background: #2d4bff;
+    }
+    .sw.orange {
+      background: #ff6a3d;
+    }
+    .sw.ink {
+      background: #121212;
+    }
+    .sw.paper {
+      background: #f4f2ec;
+      box-shadow: inset 0 0 0 2px rgba(18, 18, 18, 0.1);
+    }
+    .sw.on::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 28px;
+      border: 4px solid #121212;
+    }
+    .type-row {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(18, 18, 18, 0.08);
+    }
+    .type-row .aa {
+      font-family: "Archivo Black", "Outfit", sans-serif;
+      font-size: 58px;
+      line-height: 0.8;
+      letter-spacing: -0.03em;
+    }
+    .type-row .tn {
+      font-size: 23px;
+      font-weight: 700;
+      margin-left: auto;
+      opacity: 0.55;
+    }
+    .formats {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .fmt {
+      flex: 1;
+      height: 60px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      font-weight: 800;
+      color: #121212;
+      background: #f1f2f6;
+    }
+    .fmt.on {
+      background: #2d4bff;
+      color: #fff;
+    }
+    .export {
+      margin-top: 22px;
+      height: 76px;
+      border-radius: 18px;
+      background: #121212;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Archivo Black", "Outfit", sans-serif;
+      font-size: 25px;
+      letter-spacing: -0.01em;
+    }
+
+    /* payoff */
+    #of-film {
+      position: absolute;
+      left: 150px;
+      top: 620px;
+      width: 780px;
+      padding: 12px;
+      background: #fff;
+      border-radius: 28px;
+      box-shadow: 0 18px 0 rgba(9, 18, 71, 0.22);
+    }
+    .fs-screen {
+      position: relative;
+      height: 400px;
+      border-radius: 18px;
+      background: #f4f2ec;
+      color: #121212;
+      overflow: hidden;
+      padding: 40px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .fs-inv {
+      font-family: "Outfit", sans-serif;
+      font-size: 32px;
+      font-weight: 600;
+    }
+    .fs-inst {
+      font-family: "Archivo Black", "Outfit", sans-serif;
+      font-size: 96px;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      margin-top: 4px;
+    }
+    .fs-under {
+      height: 14px;
+      width: 260px;
+      background: #ff6a3d;
+      border-radius: 7px;
+      margin-top: 18px;
+      transform-origin: 0% 50%;
+    }
+    .fs-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 10px;
+      background: rgba(18, 18, 18, 0.1);
+    }
+    .fs-progress i {
+      display: block;
+      height: 100%;
+      background: #2d4bff;
+      transform-origin: 0% 50%;
+    }
+    #of-done {
+      position: absolute;
+      left: 120px;
+      top: 1120px;
+      width: 660px;
+      text-align: center;
+      font-family: "Archivo Black", "Outfit", sans-serif;
+      font-size: 58px;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    #of-done-sub {
+      position: absolute;
+      left: 120px;
+      top: 1200px;
+      width: 660px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: 600;
+      opacity: 0.7;
+    }
+  </style>
+
+  <div data-hf-id="hf-gxur" id="root" data-composition-id="orbit-features" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-andk" id="of-header">
+      <svg data-hf-id="hf-605e" width="46" height="46" viewBox="0 0 120 120" fill="none">
+        <ellipse data-hf-id="hf-3bvm" cx="60" cy="60" rx="46" ry="18" stroke="#ffffff" stroke-width="7" transform="rotate(-24 60 60)" />
+        <circle data-hf-id="hf-3uuw" cx="94" cy="60" r="8" fill="#ff6a3d" />
+      </svg>
+      <div data-hf-id="hf-idgz" class="name">Orbit</div>
+    </div>
+
+    <!-- ============ A · sentence to script ============ -->
+    <div data-hf-id="hf-ew61" id="of-a" class="clip" data-start="0" data-duration="3.5">
+      <div data-hf-id="hf-9212" id="of-cap-a" class="cap">Meet Orbit Budget</div>
+      <div data-hf-id="hf-2mbx" id="of-sheet-a" class="sheet" style="top: 606px">
+        <div data-hf-id="hf-3k5u" class="prompt">
+          <div data-hf-id="hf-kf3h" class="prompt-sentence">Invoicing that feels instant.</div>
+          <div data-hf-id="hf-kesp" class="prompt-btn">→</div>
+        </div>
+        <div data-hf-id="hf-9u4j" class="sheet-label">Script <span data-hf-id="hf-xwvn">3 scenes</span></div>
+        <div data-hf-id="hf-m40j" class="script-row" id="of-r1"><span data-hf-id="hf-cshg" class="num">01</span><b data-hf-id="hf-s1re">Hook</b><em data-hf-id="hf-y76p">Launch in 3 days.</em></div>
+        <div data-hf-id="hf-dg4o" class="script-row" id="of-r2"><span data-hf-id="hf-blkd" class="num">02</span><b data-hf-id="hf-zgjt">Proof</b><em data-hf-id="hf-wd1q">The product, working.</em></div>
+        <div data-hf-id="hf-e7sh" class="script-row" id="of-r3"><span data-hf-id="hf-bzve" class="num">03</span><b data-hf-id="hf-07m6">Payoff</b><em data-hf-id="hf-5hgx">Start free.</em></div>
+      </div>
+    </div>
+
+    <!-- ============ B · storyboard ============ -->
+    <div data-hf-id="hf-cxi2" id="of-b" class="clip" data-start="3.5" data-duration="3.5">
+      <div data-hf-id="hf-ftfs" id="of-cap-b" class="cap">Scenes, directed.</div>
+      <div data-hf-id="hf-u05v" id="of-sheet-b" class="sheet">
+        <div data-hf-id="hf-ltj1" class="preview" data-layout-ignore>
+          <div data-hf-id="hf-ds31" class="pv-inner">
+            <div data-hf-id="hf-boc4" class="pv-inv">Invoicing</div>
+            <div data-hf-id="hf-l81e" class="pv-inst">instant.</div>
+            <div data-hf-id="hf-juqf" class="pv-under"></div>
+          </div>
+          <div data-hf-id="hf-03rs" class="play">▶</div>
+          <div data-hf-id="hf-haky" class="pv-progress"><i data-hf-id="hf-wt6k"></i></div>
+        </div>
+        <div data-hf-id="hf-tgpc" class="tl">
+          <div data-hf-id="hf-fecf" class="tl-row"><span data-hf-id="hf-qbpz" class="thumb"></span><span data-hf-id="hf-ms6a" class="track"><i data-hf-id="hf-6806" style="width: 62%"></i></span></div>
+          <div data-hf-id="hf-llun" class="tl-row"><span data-hf-id="hf-kkqj" class="thumb t2"></span><span data-hf-id="hf-en7q" class="track"><i data-hf-id="hf-brhj" class="alt" style="width: 78%"></i></span></div>
+          <div data-hf-id="hf-l7jm" class="tl-row"><span data-hf-id="hf-ef0q" class="thumb t3"></span><span data-hf-id="hf-f1ir" class="track"><i data-hf-id="hf-uqmv" class="ink" style="width: 44%"></i></span></div>
+          <div data-hf-id="hf-d7zn" id="of-playhead"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ C · brand kit ============ -->
+    <div data-hf-id="hf-7lxt" id="of-c" class="clip" data-start="7" data-duration="3">
+      <div data-hf-id="hf-ctht" id="of-cap-c" class="cap">Brand it. Export it.</div>
+      <div data-hf-id="hf-q21u" id="of-sheet-c" class="sheet">
+        <div data-hf-id="hf-a1ix" class="sheet-label">Brand kit <span data-hf-id="hf-ifnz">yours</span></div>
+        <div data-hf-id="hf-41co" class="swatches">
+          <div data-hf-id="hf-r36c" class="sw blue on" id="of-sw1"></div>
+          <div data-hf-id="hf-mub2" class="sw orange" id="of-sw2"></div>
+          <div data-hf-id="hf-aeg5" class="sw ink" id="of-sw3"></div>
+          <div data-hf-id="hf-8n20" class="sw paper" id="of-sw4"></div>
+        </div>
+        <div data-hf-id="hf-o76f" class="type-row"><span data-hf-id="hf-5qud" class="aa">Aa</span><span data-hf-id="hf-5pf4" class="tn">Your type, kept</span></div>
+        <div data-hf-id="hf-ig08" class="formats">
+          <div data-hf-id="hf-qs4w" class="fmt on" id="of-fmt1">9:16</div>
+          <div data-hf-id="hf-bfgm" class="fmt" id="of-fmt2">16:9</div>
+          <div data-hf-id="hf-fui1" class="fmt" id="of-fmt3">1:1</div>
+        </div>
+        <div data-hf-id="hf-3hmm" class="export">Export film</div>
+      </div>
+    </div>
+
+    <!-- ============ payoff ============ -->
+    <div data-hf-id="hf-2tog" id="of-d" class="clip" data-start="10" data-duration="3">
+      <div data-hf-id="hf-r07t" id="of-film">
+        <div data-hf-id="hf-l0l6" class="fs-screen">
+          <div data-hf-id="hf-xm7p" class="fs-inv">Invoicing</div>
+          <div data-hf-id="hf-vsf7" class="fs-inst">instant.</div>
+          <div data-hf-id="hf-stkc" class="fs-under"></div>
+          <div data-hf-id="hf-lz53" class="fs-progress"><i data-hf-id="hf-zeb8"></i></div>
+        </div>
+      </div>
+      <div data-hf-id="hf-r6r2" id="of-done">Launch film. Done.</div>
+      <div data-hf-id="hf-qdq4" id="of-done-sub">Ready to post</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    /* header */
+    tl.fromTo("#of-header", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 0);
+
+    /* ---------- A ---------- */
+    tl.fromTo("#of-sheet-a", { y: 80, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 0.1);
+    tl.fromTo("#of-cap-a", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "expo.out" }, 0.25);
+    tl.fromTo(".prompt", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.45);
+    tl.fromTo(".sheet-label", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, 0.8);
+    tl.fromTo("#of-r1, #of-r2, #of-r3", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.12, ease: "expo.out" }, 0.95);
+    tl.fromTo(".prompt-btn", { scale: 1 }, { scale: 0.9, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.inOut" }, 2.6);
+    tl.to("#of-sheet-a", { y: -60, opacity: 0, duration: 0.3, ease: "power2.in" }, 3.2);
+    tl.to("#of-cap-a", { y: -24, opacity: 0, duration: 0.25, ease: "power2.in" }, 3.2);
+
+    /* ---------- B ---------- */
+    tl.fromTo("#of-sheet-b", { y: 80, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 3.55);
+    tl.fromTo("#of-cap-b", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "expo.out" }, 3.65);
+    tl.fromTo(".preview", { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "expo.out" }, 3.75);
+    tl.fromTo(".pv-inv", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 3.95);
+    tl.fromTo(".pv-inst", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "expo.out" }, 4.05);
+    tl.fromTo(".pv-under", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "expo.out" }, 4.2);
+    tl.fromTo(".pv-progress i", { scaleX: 0 }, { scaleX: 1, duration: 2.2, ease: "none" }, 4.2);
+    tl.fromTo(".tl-row", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, stagger: 0.09, ease: "power3.out" }, 4.0);
+    tl.fromTo(".track i", { scaleX: 0 }, { scaleX: 1, duration: 0.5, stagger: 0.1, ease: "expo.out" }, 4.2);
+    tl.fromTo("#of-playhead", { x: -60, opacity: 0 }, { x: 520, opacity: 1, duration: 2.2, ease: "none" }, 4.2);
+    tl.to("#of-sheet-b", { y: -60, opacity: 0, duration: 0.3, ease: "power2.in" }, 6.7);
+    tl.to("#of-cap-b", { y: -24, opacity: 0, duration: 0.25, ease: "power2.in" }, 6.7);
+
+    /* ---------- C ---------- */
+    tl.fromTo("#of-sheet-c", { y: 80, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 7.05);
+    tl.fromTo("#of-cap-c", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "expo.out" }, 7.15);
+    tl.fromTo(".sw", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, stagger: 0.07, ease: "back.out(2)" }, 7.3);
+    tl.fromTo(".type-row", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 7.55);
+    tl.fromTo(".fmt", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, stagger: 0.07, ease: "power3.out" }, 7.7);
+    tl.fromTo(".export", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 7.95);
+    tl.fromTo("#of-fmt2", { y: 0 }, { y: -8, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.inOut" }, 8.7);
+    tl.to("#of-sheet-c", { y: -60, opacity: 0, duration: 0.3, ease: "power2.in" }, 9.7);
+    tl.to("#of-cap-c", { y: -24, opacity: 0, duration: 0.25, ease: "power2.in" }, 9.7);
+
+    /* ---------- payoff ---------- */
+    tl.fromTo("#of-film", { y: 70, scale: 0.92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, 10.05);
+    tl.fromTo(".fs-inv", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 10.25);
+    tl.fromTo(".fs-inst", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "expo.out" }, 10.35);
+    tl.fromTo(".fs-under", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 10.5);
+    tl.fromTo(".fs-progress i", { scaleX: 0.05 }, { scaleX: 1, duration: 1.4, ease: "none" }, 10.5);
+    tl.fromTo("#of-done", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 10.55);
+    tl.fromTo("#of-done-sub", { y: 14, opacity: 0 }, { y: 0, opacity: 0.7, duration: 0.3, ease: "power3.out" }, 10.8);
+    tl.to("#of-film, #of-done, #of-done-sub", { opacity: 0, duration: 0.35, ease: "power2.in" }, 12.45);
+
+    window.__timelines["orbit-features"] = tl;
+  </script>
+</template>

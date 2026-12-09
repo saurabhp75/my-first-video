@@ -1,0 +1,231 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f4f2ec;
+      color: #121212;
+      font-family: "Inter", sans-serif;
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+    }
+    .col {
+      position: absolute;
+      left: 120px;
+      width: 660px;
+    }
+    .display {
+      font-family: "Archivo Black", "Outfit", sans-serif;
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      line-height: 0.92;
+    }
+
+    #ob-chip {
+      position: absolute;
+      left: 120px;
+      top: 330px;
+      padding: 10px 20px 12px;
+      border-radius: 999px;
+      background: #ff6a3d;
+      color: #121212;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+    #ob-kicker {
+      position: absolute;
+      left: 120px;
+      top: 418px;
+      font-size: 42px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      opacity: 0.55;
+    }
+    #ob-l1 {
+      position: absolute;
+      left: 120px;
+      top: 476px;
+      font-size: 128px;
+    }
+    #ob-l2 {
+      position: absolute;
+      left: 120px;
+      top: 592px;
+      font-size: 128px;
+    }
+    #ob-l2 .dot {
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+      margin-left: 10px;
+      border-radius: 50%;
+      background: #ff6a3d;
+      vertical-align: 0.08em;
+    }
+
+    #ob-note {
+      position: absolute;
+      left: 120px;
+      top: 790px;
+      width: 660px;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 30px 32px 34px;
+      box-shadow: 0 14px 0 rgba(18, 18, 18, 0.1);
+    }
+    #ob-note .nlabel {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      opacity: 0.75;
+      text-transform: uppercase;
+    }
+    #ob-sentence {
+      margin-top: 14px;
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      font-size: 46px;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+    #ob-sentence .w {
+      display: inline-block;
+    }
+    #ob-caret {
+      display: inline-block;
+      width: 4px;
+      height: 42px;
+      margin-left: 6px;
+      vertical-align: -6px;
+      background: #2d4bff;
+    }
+
+    #ob-timeline {
+      position: absolute;
+      left: 120px;
+      top: 1040px;
+      width: 660px;
+      height: 150px;
+      border-radius: 22px;
+      background: #121212;
+      color: #f4f2ec;
+      overflow: hidden;
+    }
+    #ob-ruler {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      top: 22px;
+      height: 18px;
+      background: repeating-linear-gradient(90deg, rgba(244, 242, 236, 0.5) 0 2px, transparent 2px 22px);
+    }
+    #ob-clipcount {
+      position: absolute;
+      left: 24px;
+      top: 58px;
+      font-family: "Archivo Black", "Outfit", sans-serif;
+      font-size: 42px;
+      letter-spacing: -0.02em;
+    }
+    #ob-hint {
+      position: absolute;
+      left: 24px;
+      top: 112px;
+      font-size: 20px;
+      font-weight: 600;
+      opacity: 0.45;
+    }
+    #ob-playhead {
+      position: absolute;
+      left: 210px;
+      top: 16px;
+      bottom: 16px;
+      width: 3px;
+      background: #ff6a3d;
+    }
+    #ob-playhead::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: -4px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #ff6a3d;
+    }
+    #ob-empty {
+      position: absolute;
+      right: 24px;
+      top: 58px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ff6a3d;
+      letter-spacing: 0.1em;
+    }
+
+    #ob-flood-circle {
+      position: absolute;
+      left: 360px;
+      top: 800px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: #2d4bff;
+    }
+  </style>
+
+  <div data-hf-id="hf-h69z" id="root" data-composition-id="orbit-problem" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-gia5" id="ob-1" class="clip" data-start="0" data-duration="3.5">
+      <div data-hf-id="hf-9xaj" id="ob-chip">LAUNCH IN 3 DAYS</div>
+      <div data-hf-id="hf-npsu" id="ob-kicker">You need a</div>
+      <div data-hf-id="hf-agxq" id="ob-l1" class="display">launch</div>
+      <div data-hf-id="hf-0mio" id="ob-l2" class="display">film<span data-hf-id="hf-9gry" class="dot"></span></div>
+
+      <div data-hf-id="hf-aem3" id="ob-note">
+        <div data-hf-id="hf-epmo" class="nlabel">What you have so far</div>
+        <div data-hf-id="hf-6rpc" id="ob-sentence">
+          <span data-hf-id="hf-aagc" class="w">Invoicing</span> <span data-hf-id="hf-33w1" class="w">that</span> <span data-hf-id="hf-x8rh" class="w">feels</span> <span data-hf-id="hf-ycj1" class="w">instant.</span><span data-hf-id="hf-v2dn" id="ob-caret"></span>
+        </div>
+      </div>
+
+      <div data-hf-id="hf-1e1l" id="ob-timeline" data-layout-ignore>
+        <div data-hf-id="hf-p8g5" id="ob-ruler"></div>
+        <div data-hf-id="hf-3yi5" id="ob-clipcount">0 clips</div>
+        <div data-hf-id="hf-b3sc" id="ob-hint">Nothing cut. Nothing scored.</div>
+        <div data-hf-id="hf-9z9y" id="ob-empty">NO FOOTAGE</div>
+        <div data-hf-id="hf-rsc7" id="ob-playhead"></div>
+      </div>
+    </div>
+
+    <div data-hf-id="hf-grqh" id="ob-flood" class="clip" data-start="3.1" data-duration="0.9">
+      <div data-hf-id="hf-q4e9" id="ob-flood-circle" data-layout-ignore></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#ob-l2 .dot", { scale: 0 }, { scale: 1, duration: 0.25, ease: "back.out(2.4)", transformOrigin: "0% 80%" }, 0.18);
+
+    tl.fromTo("#ob-note", { y: 70, rotate: -5, opacity: 0 }, { y: 0, rotate: -1.5, opacity: 1, duration: 0.5, ease: "expo.out" }, 0.9);
+    tl.fromTo(
+      "#ob-sentence .w",
+      { y: 18, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.3, stagger: 0.07, ease: "power3.out" },
+      1.1,
+    );
+    tl.fromTo("#ob-caret", { opacity: 0 }, { opacity: 1, duration: 0.18, repeat: 5, yoyo: true, ease: "none" }, 1.35);
+
+    tl.fromTo("#ob-timeline", { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 1.8);
+    tl.fromTo("#ob-playhead", { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.3, ease: "power2.out" }, 2.15);
+    tl.fromTo("#ob-empty", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 2.3);
+
+    tl.fromTo("#ob-flood-circle", { scale: 0 }, { scale: 14, duration: 0.6, ease: "power3.in" }, 3.1);
+
+    window.__timelines["orbit-problem"] = tl;
+  </script>
+</template>

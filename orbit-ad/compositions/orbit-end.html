@@ -1,0 +1,88 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #2d4bff;
+      color: #ffffff;
+      font-family: "Inter", sans-serif;
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+    }
+    #ec-mark {
+      position: absolute;
+      left: 430px;
+      top: 440px;
+      width: 220px;
+      height: 220px;
+    }
+    .line {
+      position: absolute;
+      left: 120px;
+      width: 660px;
+      text-align: center;
+      font-family: "Archivo Black", "Outfit", sans-serif;
+      font-weight: 400;
+      font-size: 170px;
+      line-height: 1;
+      letter-spacing: -0.045em;
+    }
+    #ec-try {
+      top: 690px;
+    }
+    #ec-orbit {
+      top: 840px;
+    }
+    #ec-free {
+      top: 990px;
+    }
+  </style>
+
+  <div data-hf-id="hf-3s31" id="root" data-composition-id="orbit-end" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-lxln" id="ec-1" class="clip" data-start="0" data-duration="3">
+      <svg data-hf-id="hf-cjtp" id="ec-mark" viewBox="0 0 240 240" fill="none">
+        <g data-hf-id="hf-p9h9" transform="rotate(-24 120 120)">
+          <ellipse data-hf-id="hf-mhxj" cx="120" cy="120" rx="92" ry="36" stroke="#ffffff" stroke-width="9" />
+          <circle data-hf-id="hf-joap" cx="212" cy="120" r="13" fill="#ff6a3d" />
+        </g>
+      </svg>
+      <div data-hf-id="hf-didt" id="ec-try" class="line">Try</div>
+      <div data-hf-id="hf-u1z1" id="ec-orbit" class="line">Orbit</div>
+      <div data-hf-id="hf-hyl9" id="ec-free" class="line">free</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#ec-mark",
+      { scale: 0.4, rotate: -50, opacity: 0 },
+      { scale: 1, rotate: 0, opacity: 1, duration: 0.7, ease: "elastic.out(1, 0.55)" },
+      0.08,
+    );
+    tl.fromTo(
+      "#ec-try",
+      { clipPath: "inset(0 0 100% 0)", y: 50 },
+      { clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.4, ease: "expo.out" },
+      0.42,
+    );
+    tl.fromTo(
+      "#ec-orbit",
+      { clipPath: "inset(0 0 100% 0)", y: 50 },
+      { clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.4, ease: "expo.out" },
+      0.54,
+    );
+    tl.fromTo(
+      "#ec-free",
+      { clipPath: "inset(0 0 100% 0)", y: 50 },
+      { clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.4, ease: "expo.out" },
+      0.66,
+    );
+
+    window.__timelines["orbit-end"] = tl;
+  </script>
+</template>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #2d4bff;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      #root .clip {
+        position: absolute;
+        inset: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-wtrm"
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="20"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div data-hf-id="hf-jifk"
+        id="orbit-problem"
+        data-composition-id="orbit-problem"
+        data-composition-src="compositions/orbit-problem.html"
+        data-start="0"
+        data-duration="4"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div data-hf-id="hf-jqqa"
+        id="orbit-features"
+        data-composition-id="orbit-features"
+        data-composition-src="compositions/orbit-features.html"
+        data-start="4"
+        data-duration="13"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div data-hf-id="hf-jyap"
+        id="orbit-end"
+        data-composition-id="orbit-end"
+        data-composition-src="compositions/orbit-end.html"
+        data-start="17"
+        data-duration="3"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <audio data-hf-id="hf-2xmj"
+        id="bgm"
+        class="clip"
+        data-start="0"
+        data-duration="20"
+        data-media-start="0.5"
+        data-track-index="10"
+        data-volume="1"
+        data-fade-in="0.2"
+        data-fade-out="1"
+        src="assets/audio/bgm.wav"
+      ></audio>
+      <audio data-hf-id="hf-kzxx"
+        id="whoosh-blue"
+        class="clip"
+        data-start="2.9"
+        data-duration="1.06"
+        data-track-index="11"
+        data-volume="0.45"
+        src="assets/audio/whoosh.mp3"
+      ></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+      window.__timelines["main"].seek(0);
+    </script>
+  </body>
+</html>
